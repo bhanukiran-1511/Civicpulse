@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Policy &amp; Ward Telemetry | CivicPulse GPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-[#f4f6f9] text-slate-900 antialiased">
+
+    <div id="sidebarRoot"></div>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <header
+            class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileSidebar()"
+                    class="lg:hidden px-2.5 py-1.5 border border-slate-300 rounded text-sm font-semibold">☰</button>
+                <div class="text-xs text-slate-500">
+                    <span>CivicPulse GPS</span> <span class="mx-1.5">/</span> <strong class="text-slate-800">Executive
+                        Policy &amp; Ward Telemetry</strong>
+                </div>
+            </div>
+            <span class="text-xs font-semibold text-slate-600">Reporting Window: Q4 2026</span>
+        </header>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 flex-1 space-y-6">
+            <div class="pb-4 border-b border-slate-200">
+                <h1 class="text-2xl font-bold text-[#0b1f33]">Service Delivery &amp; Policy Impact Telemetry</h1>
+                <p class="text-sm text-slate-600 mt-1">Department resolution velocity, welfare portal conversion lift,
+                    and ward-level SLA compliance heatmap.</p>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <section class="lg:col-span-7 bg-white border border-slate-200 rounded-md p-5">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h2 class="text-sm font-bold text-[#0b1f33]">Monthly Grievance Resolution vs. SLA Target
+                            </h2>
+                            <p class="text-xs text-slate-500">AI-assisted triage vs. legacy manual routing (July – Dec
+                                2026)</p>
+                        </div>
+                        <span
+                            class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">+19.4%
+                            SLA Lift</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="slaTrendChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="lg:col-span-5 bg-white border border-slate-200 rounded-md p-5">
+                    <div class="mb-4">
+                        <h2 class="text-sm font-bold text-[#0b1f33]">Welfare Scheme Intake Funnel</h2>
+                        <p class="text-xs text-slate-500">Citizen drop-off reduction via 4-step guided screening</p>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Interactive Ward SLA Heatmap -->
+            <section class="bg-white border border-slate-200 rounded-md p-5">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                    <div>
+                        <h2 class="text-sm font-bold text-[#0b1f33]">Bengaluru Urban Ward SLA Performance Matrix</h2>
+                        <p class="text-xs text-slate-500">Select any ward cell to inspect bottleneck department and
+                            field crew allocation.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="flex items-center gap-1"><span
+                                class="w-3 h-3 rounded-xs bg-emerald-600 inline-block"></span> ≥85% SLA</span>
+                        <span class="flex items-center gap-1"><span
+                                class="w-3 h-3 rounded-xs bg-amber-500 inline-block"></span> 75–84%</span>
+                        <span class="flex items-center gap-1"><span
+                                class="w-3 h-3 rounded-xs bg-red-600 inline-block"></span> &lt;75% Alert</span>
+                    </div>
+                </div>
+
+                <div id="wardMatrix" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-4"></div>
+
+                <div id="wardDetailBanner"
+                    class="p-4 bg-[#f8fafc] border border-slate-200 rounded text-xs text-slate-700">
+                    Click a ward card above to view localized root-cause diagnostics.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/insights.js"></script>
+</body>
+
+</html>

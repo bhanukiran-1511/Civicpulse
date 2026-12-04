@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scheme Eligibility &amp; Readiness | CivicPulse GPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f4f6f9] text-slate-900 antialiased">
+
+    <div id="sidebarRoot"></div>
+
+    <!-- Main Content Offset by Sidebar -->
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <!-- Top Utility Bar -->
+        <header
+            class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileSidebar()"
+                    class="lg:hidden px-2.5 py-1.5 border border-slate-300 rounded text-sm font-semibold">☰</button>
+                <div class="text-xs text-slate-500">
+                    <span>CivicPulse GPS</span> <span class="mx-1.5">/</span> <strong class="text-slate-800">Welfare
+                        Scheme Discovery</strong>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span
+                    class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> UMANG / Seva Sindhu Rule Sync
+                </span>
+            </div>
+        </header>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 flex-1">
+            <!-- Page Title & Quick Citizen Presets -->
+            <div
+                class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+                <div>
+                    <h1 class="text-2xl font-bold text-[#0b1f33]">Citizen Welfare Eligibility &amp; Readiness Engine
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-1">Deterministic policy screening across Central DBT and
+                        Karnataka State schemes with document verification checklists.</p>
+                </div>
+
+                <!-- One-Click Persona Presets -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold text-slate-500 mr-1">Test Persona:</span>
+                    <button onclick="applyPreset('student','student','low','skill')"
+                        class="text-xs bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-medium px-2.5 py-1.5 rounded cursor-pointer">2026
+                        Graduate</button>
+                    <button onclick="applyPreset('adult','msme','low','credit')"
+                        class="text-xs bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-medium px-2.5 py-1.5 rounded cursor-pointer">Street
+                        Vendor</button>
+                    <button onclick="applyPreset('adult','farmer','low','credit')"
+                        class="text-xs bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-medium px-2.5 py-1.5 rounded cursor-pointer">Small
+                        Farmer</button>
+                    <button onclick="applyPreset('senior','salaried','low','health')"
+                        class="text-xs bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-medium px-2.5 py-1.5 rounded cursor-pointer">Senior
+                        Citizen</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Parameter Card -->
+                <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-md p-5 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-[#0b1f33]">1. Household Intake</h2>
+                        <span class="text-[11px] font-semibold text-[#1d5fa7]">4 Parameters</span>
+                    </div>
+
+                    <form id="eligibilityForm" class="space-y-4">
+                        <div>
+                            <label for="ageGroup" class="block text-xs font-semibold text-slate-700 mb-1">Applicant Age
+                                Bracket</label>
+                            <select id="ageGroup"
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#1d5fa7]">
+                                <option value="student">18 – 25 Years (Youth / Recent Graduate)</option>
+                                <option value="adult">26 – 59 Years (Working Age Adult)</option>
+                                <option value="senior">60+ Years (Senior Citizen)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="occupation" class="block text-xs font-semibold text-slate-700 mb-1">Primary
+                                Livelihood / Occupation</label>
+                            <select id="occupation"
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#1d5fa7]">
+                                <option value="student">Student / Job-Seeking Graduate</option>
+                                <option value="msme">Street Vendor / Micro-Entrepreneur</option>
+                                <option value="farmer">Small / Marginal Landholding Farmer</option>
+                                <option value="salaried">Formal / Informal Salaried Worker</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="income" class="block text-xs font-semibold text-slate-700 mb-1">Annual Household
+                                Income</label>
+                            <select id="income"
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#1d5fa7]">
+                                <option value="low">Below ₹2.50 Lakh (EWS / BPL)</option>
+                                <option value="mid">₹2.50 Lakh – ₹8.00 Lakh (LIG / MIG)</option>
+                                <option value="high">Above ₹8.00 Lakh</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="need" class="block text-xs font-semibold text-slate-700 mb-1">Priority
+                                Assistance Need</label>
+                            <select id="need"
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#1d5fa7]">
+                                <option value="skill">Skill Certification &amp; Stipend Support</option>
+                                <option value="health">Cashless Hospitalization &amp; Medical Cover</option>
+                                <option value="credit">Collateral-Free Working Capital / DBT Grant</option>
+                                <option value="housing">Affordable Pucca Housing Subsidy</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-[#1d5fa7] hover:bg-[#164b85] text-white font-semibold text-sm py-2.5 px-4 rounded transition cursor-pointer">
+                            Run Policy Eligibility Match
+                        </button>
+                    </form>
+                </aside>
+
+                <!-- Right Matched Schemes -->
+                <section class="lg:col-span-8 space-y-4">
+                    <!-- Filter & Status Bar -->
+                    <div
+                        class="bg-white border border-slate-200 rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 id="resultSummaryTitle" class="text-sm font-bold text-[#0b1f33]">Matched Schemes</h2>
+                            <p id="resultSummarySub" class="text-xs text-slate-500 mt-0.5"></p>
+                        </div>
+
+                        <div class="flex gap-1.5 text-xs">
+                            <button onclick="setLevelFilter('ALL', this)"
+                                class="lvl-btn bg-[#133150] text-white px-2.5 py-1.5 rounded font-semibold cursor-pointer">All
+                                Levels</button>
+                            <button onclick="setLevelFilter('Central DBT', this)"
+                                class="lvl-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-2.5 py-1.5 rounded font-semibold cursor-pointer">Central
+                                DBT</button>
+                            <button onclick="setLevelFilter('State Scheme', this)"
+                                class="lvl-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-2.5 py-1.5 rounded font-semibold cursor-pointer">State
+                                Scheme</button>
+                        </div>
+                    </div>
+
+                    <div id="schemeList" class="space-y-3.5"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Slide-Over Application Readiness Drawer -->
+    <div id="drawerBackdrop" onclick="closeSchemeDrawer()" class="fixed inset-0 bg-slate-900/40 z-40 hidden"></div>
+    <aside id="schemeDrawer"
+        class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+        <div class="p-5 border-b border-slate-200 flex items-start justify-between gap-4 bg-[#f8fafc]">
+            <div>
+                <span id="drawerCode" class="text-[11px] font-mono font-bold text-[#1d5fa7] uppercase"></span>
+                <h3 id="drawerTitle" class="text-lg font-bold text-[#0b1f33] mt-0.5"></h3>
+            </div>
+            <button onclick="closeSchemeDrawer()"
+                class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2 cursor-pointer">✕</button>
+        </div>
+
+        <div id="drawerBody" class="p-6 flex-1 overflow-y-auto space-y-5"></div>
+    </aside>
+
+    <script src="js/app.js"></script>
+    <script src="js/eligibility.js"></script>
+</body>
+
+</html>

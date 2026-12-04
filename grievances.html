@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grievance &amp; SLA Command Desk | CivicPulse GPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f4f6f9] text-slate-900 antialiased">
+
+    <div id="sidebarRoot"></div>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+        <header
+            class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileSidebar()"
+                    class="lg:hidden px-2.5 py-1.5 border border-slate-300 rounded text-sm font-semibold">☰</button>
+                <div class="text-xs text-slate-500">
+                    <span>CivicPulse GPS</span> <span class="mx-1.5">/</span> <strong class="text-slate-800">Municipal
+                        Grievance &amp; SLA Command</strong>
+                </div>
+            </div>
+            <button onclick="resetDemoTickets()"
+                class="text-xs font-semibold text-slate-600 hover:text-slate-900 border border-slate-300 px-2.5 py-1 rounded bg-white cursor-pointer">
+                Reset Sandbox Data
+            </button>
+        </header>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 flex-1">
+            <div class="pb-5 mb-6 border-b border-slate-200">
+                <h1 class="text-2xl font-bold text-[#0b1f33]">Ward Grievance Resolution &amp; SLA Command Desk</h1>
+                <p class="text-sm text-slate-600 mt-1">Real-time NLP department classification, SLA breach monitoring,
+                    and field engineer audit trails.</p>
+            </div>
+
+            <!-- KPI Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white border border-slate-200 rounded-md p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Ward Tickets</div>
+                    <div id="kpiTotal" class="text-2xl font-bold text-[#0b1f33] tabular-nums my-1">0</div>
+                    <div class="text-xs text-slate-500">Active municipal register</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-md p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Resolved Within SLA</div>
+                    <div id="kpiResolved" class="text-2xl font-bold text-emerald-700 tabular-nums my-1">0</div>
+                    <div class="text-xs text-emerald-700 font-medium">Verified field closure</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-md p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">In Progress</div>
+                    <div id="kpiProgress" class="text-2xl font-bold text-amber-700 tabular-nums my-1">0</div>
+                    <div class="text-xs text-slate-500">Assigned to AE / JE</div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-md p-4">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">SLA Escalated</div>
+                    <div id="kpiEscalated" class="text-2xl font-bold text-red-700 tabular-nums my-1">0</div>
+                    <div class="text-xs text-red-600 font-medium">Zonal Commissioner queue</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Intake Form -->
+                <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-md p-5">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-[#0b1f33] mb-4">Log New Citizen Grievance
+                    </h2>
+                    <form id="ticketForm" class="space-y-3.5">
+                        <div>
+                            <label for="ticketWard" class="block text-xs font-semibold text-slate-700 mb-1">Municipal
+                                Ward</label>
+                            <select id="ticketWard"
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white">
+                                <option value="Ward 150 • Bellandur">Ward 150 • Bellandur</option>
+                                <option value="Ward 174 • HSR Layout">Ward 174 • HSR Layout</option>
+                                <option value="Ward 151 • Koramangala">Ward 151 • Koramangala</option>
+                                <option value="Ward 82 • Indiranagar">Ward 82 • Indiranagar</option>
+                                <option value="Ward 45 • Malleshwaram">Ward 45 • Malleshwaram</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="ticketSummary" class="block text-xs font-semibold text-slate-700 mb-1">Complaint
+                                Description</label>
+                            <textarea id="ticketSummary" rows="3" required
+                                placeholder="Describe issue (e.g., water main burst, streetlight outage, pothole, garbage)..."
+                                class="w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#1d5fa7]"></textarea>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded space-y-1">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">NLP Auto-Routing
+                                Preview</div>
+                            <div id="detectedDeptPreview" class="text-xs font-bold text-[#1d5fa7]">BBMP • General Civic
+                                Cell (48h SLA)</div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-[#1d5fa7] hover:bg-[#164b85] text-white font-semibold text-sm py-2.5 px-4 rounded transition cursor-pointer">
+                            Auto-Route &amp; Dispatch Ticket
+                        </button>
+                    </form>
+                </aside>
+
+                <!-- Register Table -->
+                <section class="lg:col-span-8 space-y-3">
+                    <div
+                        class="bg-white border border-slate-200 rounded-md p-3 flex flex-wrap items-center justify-between gap-3">
+                        <div id="filterGroup" class="flex flex-wrap gap-1.5">
+                            <button data-status="ALL"
+                                class="filter-btn bg-[#133150] text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">All</button>
+                            <button data-status="In Progress"
+                                class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">In
+                                Progress</button>
+                            <button data-status="Escalated"
+                                class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">Escalated</button>
+                            <button data-status="Resolved"
+                                class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">Resolved</button>
+                        </div>
+
+                        <input id="ticketSearch" type="text" placeholder="Search ticket ID, ward, or issue..."
+                            class="px-3 py-1.5 text-xs border border-slate-300 rounded w-full sm:w-56 focus:outline-none focus:border-[#1d5fa7]" />
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-md overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr
+                                    class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
+                                    <th class="py-3 px-4 font-bold">Ticket &amp; Ward</th>
+                                    <th class="py-3 px-4 font-bold">Department &amp; Issue</th>
+                                    <th class="py-3 px-4 font-bold">SLA Status</th>
+                                    <th class="py-3 px-4 font-bold text-right">Audit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticketTableBody" class="divide-y divide-slate-200"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ticket Audit Trail Slide-Over Drawer -->
+    <div id="ticketBackdrop" onclick="closeTicketDrawer()" class="fixed inset-0 bg-slate-900/40 z-40 hidden"></div>
+    <aside id="ticketDrawer"
+        class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col">
+        <div class="p-5 border-b border-slate-200 flex items-start justify-between bg-[#f8fafc]">
+            <div>
+                <span id="tdId" class="text-xs font-mono font-bold text-[#1d5fa7]"></span>
+                <h3 id="tdWard" class="text-base font-bold text-[#0b1f33] mt-0.5"></h3>
+            </div>
+            <button onclick="closeTicketDrawer()"
+                class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2 cursor-pointer">✕</button>
+        </div>
+        <div id="tdBody" class="p-6 flex-1 overflow-y-auto space-y-5"></div>
+    </aside>
+
+    <script src="js/app.js"></script>
+    <script src="js/grievances.js"></script>
+</body>
+
+</html>
